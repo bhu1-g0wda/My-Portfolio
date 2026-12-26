@@ -4,20 +4,42 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
     const navItems = document.querySelectorAll('.nav-links a');
 
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
-    });
+    if (hamburger && navLinks) {
+        const closeMenu = () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        };
 
-    // Close mobile menu when a link is clicked
-    navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            if (navLinks.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
+        hamburger.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active', isOpen);
+            document.body.classList.toggle('menu-open', isOpen);
+        });
+
+        // Close mobile menu when a link is clicked
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+        });
+
+        // Close mobile menu if resized to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 860 && navLinks.classList.contains('active')) {
+                closeMenu();
             }
         });
-    });
+
+        // Close mobile menu on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+    }
 
     // Navbar Scroll Effect
     const navbar = document.querySelector('.navbar');
@@ -83,8 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-bottom');
 
     const revealOptions = {
-        threshold: 0.15, // Trigger when 15% of the element is visible
-        rootMargin: "0px 0px -50px 0px"
+        threshold: 0.05, // Low threshold so tall sections still reveal on small screens
+        rootMargin: "0px 0px -30px 0px"
     };
 
     const revealOnScroll = new IntersectionObserver(function (
@@ -107,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // tsParticles Configuration
-    tsParticles.load("tsparticles", {
+    if (typeof tsParticles !== 'undefined') tsParticles.load("tsparticles", {
         preset: "links",
         background: {
             color: {
@@ -139,17 +161,17 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         particles: {
             color: {
-                value: "#22d3ee", // Cyan to match neon-cyan theme
+                value: "#ffffff",
             },
             links: {
-                color: "#8b5cf6", // Purple to match neon-purple theme
+                color: "#ffffff",
                 distance: 150,
                 enable: true,
-                opacity: 0.3,
+                opacity: 0.22,
                 width: 1,
             },
             collisions: {
-                enable: true,
+                enable: false,
             },
             move: {
                 direction: "none",
@@ -157,25 +179,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 outModes: {
                     default: "bounce",
                 },
-                random: false,
-                speed: 1.5,
+                random: true,
+                speed: 0.85,
                 straight: false,
             },
             number: {
                 density: {
                     enable: true,
-                    area: 800,
+                    area: 900,
                 },
-                value: 60, // Number of particles
+                value: 46,
             },
             opacity: {
-                value: 0.5,
+                value: 0.55,
             },
             shape: {
                 type: "circle",
             },
             size: {
-                value: { min: 1, max: 3 },
+                value: { min: 1, max: 2.2 },
             },
         },
         detectRetina: true,
