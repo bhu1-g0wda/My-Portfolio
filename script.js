@@ -128,6 +128,74 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(reveal);
     });
 
+    // Contact Form Direct Email Submission (FormSubmit)
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const submitBtn = document.getElementById('contact-submit-btn');
+
+    if (contactForm && formStatus && submitBtn) {
+        const defaultBtnHTML = submitBtn.innerHTML;
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (window.location.protocol === 'file:') {
+                formStatus.textContent = 'Please run the site via Live Server (http://) or your deployed URL to send emails.';
+                formStatus.className = 'form-status error';
+                return;
+            }
+
+            const formData = new FormData(contactForm);
+            const payload = {
+                name: (formData.get('name') || '').toString().trim(),
+                email: (formData.get('email') || '').toString().trim(),
+                phone: (formData.get('phone') || '').toString().trim(),
+                message: (formData.get('message') || '').toString().trim(),
+                _subject: `Portfolio Query from ${formData.get('name') || 'Visitor'}`,
+                _template: 'table',
+                _captcha: 'false'
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            formStatus.textContent = '';
+            formStatus.className = 'form-status';
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/bhuvangowda284@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+
+                const result = await response.json().catch(() => ({}));
+                if (response.ok && (result.success === 'true' || result.success === true)) {
+                    formStatus.textContent = 'Message sent! Thanks for reaching out — I will get back to you soon.';
+                    formStatus.classList.add('success');
+                    contactForm.reset();
+                } else {
+                    throw new Error(result.message || 'Failed to send message.');
+                }
+            } catch (err) {
+                // Fall back to standard POST so FormSubmit activation or browser handling can complete
+                formStatus.textContent = 'Completing submission...';
+                formStatus.className = 'form-status';
+                contactForm.submit();
+            } finally {
+                clearTimeout(timeoutId);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = defaultBtnHTML;
+            }
+        });
+    }
+
     // tsParticles Configuration
     if (typeof tsParticles !== 'undefined') tsParticles.load("tsparticles", {
         preset: "links",

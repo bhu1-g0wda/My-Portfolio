@@ -1,9 +1,9 @@
 :root {
-    /* Surfaces - Airy Warm-Slate Dark (brighter & livelier) */
-    --bg-dark: #1c212b;
-    --bg-surface: #262c38;
-    --bg-card: rgba(39, 45, 58, 0.72);
-    --bg-card-hover: #2f3645;
+    /* Surfaces - Deep Slate (high text contrast with warm yellow accents) */
+    --bg-dark: #12151c;
+    --bg-surface: #191d26;
+    --bg-card: rgba(24, 28, 38, 0.8);
+    --bg-card-hover: #202634;
 
     /* Text - Crisp Off-white & High-Contrast Slate */
     --text-main: #f8f8f6;
@@ -47,7 +47,7 @@ html {
 body {
     font-family: var(--font-main);
     background-color: var(--bg-dark);
-    background-image: radial-gradient(circle at 50% 0%, #272f3f 0%, #1c212b 65%);
+    background-image: radial-gradient(circle at 50% 0%, #1a1f29 0%, #12151c 65%);
     background-attachment: fixed;
     color: var(--text-main);
     line-height: 1.6;
@@ -173,7 +173,7 @@ h4 {
 }
 
 .navbar.scrolled::before {
-    background-color: rgba(28, 33, 43, 0.86);
+    background-color: rgba(18, 21, 28, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--glass-border);
@@ -412,6 +412,27 @@ header[id] {
 .contact-form .button-area {
     margin-top: 2rem;
     text-align: right;
+}
+
+.contact-form .btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-status {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    min-height: 1.4em;
+    text-align: right;
+}
+
+.form-status.success {
+    color: #4ade80;
+}
+
+.form-status.error {
+    color: #f87171;
 }
 
 /* Hero Section */
@@ -683,7 +704,7 @@ header[id] {
 }
 
 .skill-card {
-    background: #202632;
+    background: #161a23;
     border-radius: 12px;
     padding: 1.5rem 1rem;
     display: flex;
@@ -1253,7 +1274,7 @@ footer {
         height: 100vh;
         height: 100dvh;
         width: 100%;
-        background: rgba(24, 28, 37, 0.96);
+        background: rgba(16, 19, 25, 0.97);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
@@ -1424,7 +1445,8 @@ footer {
         max-width: 100%;
     }
 
-    .contact-form .button-area {
+    .contact-form .button-area,
+    .form-status {
         text-align: center;
     }
 

@@ -79,7 +79,7 @@
             <div class="hero-image">
                 <div class="profile-img-wrap">
                     <!-- ADD YOUR IMAGE HERE - Replace profile.jpg with your exact image path -->
-                    <img src="images/my pic.jpeg" alt="Bhuvan Portfolio Avatar"
+                    <img src="images/yellow bg mypic.png" alt="Bhuvan Portfolio Avatar"
                         onerror="this.src='https://images.unsplash.com/photo-1549692520-ACC6669E2F0C?auto=format&fit=crop&q=80&w=600&h=600';">
                 </div>
             </div>
@@ -244,8 +244,8 @@
 
                     <!-- DevOps / Cloud -->
                     <div class="skill-card">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
-                            alt="AWS" style="background-color: white; border-radius: 4px; padding: 2px;">
+                        <img src="images/aws.jpg" alt="AWS"
+                            style="background-color: white; border-radius: 4px; padding: 2px;">
                         <span>AWS</span>
                     </div>
                     <div class="skill-card">
@@ -308,9 +308,9 @@
                     <a href="https://www.credly.com/badges/55231588-f6ee-46d3-a500-e5858894baff/public_url"
                         target="_blank" style="text-decoration: none; color: inherit; display: contents;">
                         <div class="cert-card glass-panel reveal-left">
-                            <div class="cert-badge aws"><img
-                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
-                                    alt="AWS" style="width:36px;height:36px;object-fit:contain;"></div>
+                            <div class="cert-badge aws"><img src="images/aws.jpg" alt="AWS"
+                                    style="width:36px;height:36px;object-fit:contain;">
+                            </div>
                             <div class="cert-info">
                                 <h4>AWS Certified Solutions Architect - Associate</h4>
                                 <span class="cert-issuer">Amazon Web Services</span>
@@ -618,8 +618,11 @@
                 </div>
 
                 <div class="contact-form-wrapper">
-                    <form id="contact-form" class="contact-form" action="mailto:bhuvangowda284@gmail.com" method="post"
-                        enctype="text/plain">
+                    <form id="contact-form" class="contact-form" action="https://formsubmit.co/bhuvangowda284@gmail.com"
+                        method="POST">
+                        <input type="hidden" name="_subject" value="New Portfolio Contact Query">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
                         <div class="form-group">
                             <div class="field">
                                 <input type="text" name="name" placeholder="Name" required>
@@ -635,7 +638,7 @@
                             </div>
                         </div>
                         <div class="button-area">
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary" id="contact-submit-btn">
                                 Submit <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     stroke-linecap="round" stroke-linejoin="round" style="margin-left: 5px;">
@@ -644,6 +647,7 @@
                                 </svg>
                             </button>
                         </div>
+                        <p id="form-status" class="form-status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
