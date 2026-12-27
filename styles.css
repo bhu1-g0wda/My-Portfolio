@@ -255,18 +255,18 @@ h4 {
     cursor: pointer;
     border: none;
     font-size: 1rem;
+    box-shadow: none;
 }
 
 .btn-primary {
     background: var(--accent);
     color: #181c25;
-    box-shadow: 0 4px 16px rgba(246, 201, 69, 0.22);
 }
 
 .btn-primary:hover {
     background: #f9f8f5;
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(246, 201, 69, 0.32);
+    box-shadow: none;
 }
 
 .btn-outline {
@@ -761,7 +761,7 @@ header[id] {
 }
 
 .project-card:hover {
-    transform: translateY(-6px);
+    transform: translateX(10px);
     box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
     border-color: var(--glass-border-hover);
     z-index: 1;
@@ -926,7 +926,7 @@ footer {
 
 .timeline-content:hover {
     transform: translateX(10px);
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--glass-border-hover);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
@@ -956,6 +956,71 @@ footer {
 }
 
 .timeline-content p {
+    color: var(--text-muted);
+}
+
+/* Experience Feature Card */
+.experience-list {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.experience-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 900px;
+    padding: 2.5rem;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.experience-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--accent);
+}
+
+.experience-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+}
+
+.experience-overview h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.6rem;
+    color: var(--text-main);
+}
+
+.experience-overview h4 {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    font-weight: 400;
+}
+
+.experience-details {
+    padding-left: 2rem;
+    border-left: 1px solid var(--glass-border);
+}
+
+.experience-label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.experience-details p {
     color: var(--text-muted);
 }
 
@@ -1415,9 +1480,22 @@ footer {
         padding: 1.5rem;
     }
 
+    .experience-card {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.75rem;
+    }
+
+    .experience-details {
+        padding: 1.25rem 0 0;
+        border-top: 1px solid var(--glass-border);
+        border-left: 0;
+    }
+
     .timeline-content:hover,
     .cert-card:hover,
-    .achievement-item:hover {
+    .achievement-item:hover,
+    .project-card:hover {
         transform: none;
     }
 
@@ -1607,11 +1685,23 @@ footer {
         padding: 1.25rem;
     }
 
+    .experience-card {
+        padding: 1.25rem;
+    }
+
     .timeline-content h3 {
         font-size: 1.2rem;
     }
 
+    .experience-overview h3 {
+        font-size: 1.2rem;
+    }
+
     .timeline-content h4 {
+        font-size: 0.98rem;
+    }
+
+    .experience-overview h4 {
         font-size: 0.98rem;
     }
 
