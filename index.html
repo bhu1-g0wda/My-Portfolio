@@ -44,9 +44,7 @@
                 <h2 class="greeting">Hi, I'm</h2>
                 <h1 class="name">Bhuvan Gowda</h1>
                 <p class="role">I build <span id="typewriter"></span></p>
-                <p class="bio">Software Engineer holding MSc Software Design with AI specialising in full-stack
-                    engineering,
-                    cloud-native
+                <p class="bio">I'm a Software Engineer specialising in full-stack engineering, cloud-native
                     systems, and intelligent application development turning complex problems into clean, scalable
                     solutions.</p>
                 <div class="cta-group">
@@ -78,7 +76,6 @@
             </div>
             <div class="hero-image">
                 <div class="profile-img-wrap">
-                    <!-- ADD YOUR IMAGE HERE - Replace profile.jpg with your exact image path -->
                     <img src="images/yellow bg mypic.png" alt="Bhuvan Portfolio Avatar"
                         onerror="this.src='https://images.unsplash.com/photo-1549692520-ACC6669E2F0C?auto=format&fit=crop&q=80&w=600&h=600';">
                 </div>
@@ -100,10 +97,10 @@
             <h2 class="section-title">About Me<span>.</span></h2>
             <div class="about-grid glass-panel">
                 <div class="about-text reveal-left">
-                    <p>I am a software engineer pursuing my MSc in Software Design with AI at the Technological
+                    <p>I am a software engineer holding MSc in Software Design with AI at the Technological
                         University of the Shannon, building upon my Bachelor's in Computer Science. My expertise lies in
                         full-stack engineering, cloud-native systems, and intelligent application
-                        development, integrating modern web frameworks like FastAPI and Node.js with scalable cloud and
+                        development, integrating modern web frameworks like FastAPI and Django with scalable cloud and
                         ML architectures.</p>
                     <p>From engineering low-latency, LLM-driven microservices to architecting highly available,
                         containerized cloud ecosystems on AWS, I thrive at the intersection of complex problem-solving
@@ -123,12 +120,12 @@
     <span class="keyword">def</span> <span class="func">__init__</span>(<span class="keyword">self</span>):
         <span class="keyword">self</span>.name = <span class="string">'Bhuvan'</span>
         <span class="keyword">self</span>.role = <span class="string">'Software Engineer'</span>
-        <span class="keyword">self</span>.passions = [<span class="string">'AI'</span>, <span class="string">'Web Dev'</span>]
+        <span class="keyword">self</span>.passions = [<span class="string">'AI'</span>, <span class="string">'Cloud'</span>, <span class="string">'Web Dev'</span>]
         
     <span class="keyword">def</span> <span class="func">build</span>(<span class="keyword">self</span>):
         <span class="keyword">return</span> <span class="string">"Turning caffeine into code ☕"</span></code></pre>
                         <div style="padding: 0 1.5rem 1.5rem 1.5rem; display: flex; justify-content: flex-start;">
-                            <a href="docs/Bhuvan_Gowda_Resume.pdf" target="_blank" class="btn btn-outline btn-sm"
+                            <a href="docs/Bhuvan Gowda Resume.pdf" target="_blank" class="btn btn-outline btn-sm"
                                 style="display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; padding: 0.5rem 1rem; border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); color: white;">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -366,7 +363,7 @@
                             <span class="achievement-icon">&#127925;</span>
                             <div>
                                 <h4>Where Code Meets Rhythm</h4>
-                                <p>Clinched top honours across multiple National &amp; State-level music competitions —
+                                <p>Clinched top honours across multiple National &amp; State-level music competitions
                                     proving that the same precision that writes clean code also plays in perfect sync.
                                 </p>
                             </div>
@@ -417,7 +414,7 @@
                         <p>Specialized in Artificial Intelligence and Advanced Software Engineering. Interning at TUS
                             Research Institute
                             working on cloud based ACR (American College of Radiology)
-                            Certification system for MRI machines.
+                            Certification system for MRI Scanners.
                         </p>
                     </div>
                 </div>
@@ -436,8 +433,9 @@
                                 <circle cx="12" cy="10" r="3"></circle>
                             </svg>Bengaluru, India</p>
                         <p>CGPA: 9.23</p>
-                        <p>Foundation in algorithms, data structures, and full-stack web development. Participated in
-                            multiple hackathons and led the coding club.</p>
+                        <p>Built a strong foundation in data structures, algorithms and full-stack web
+                            development through coursework and hands-on projects. Took part in multiple hackathons, turning ideas into working
+                            prototypes as part of a team under tight deadlines</p>
                     </div>
                 </div>
             </div>
@@ -449,7 +447,38 @@
         <div class="container reveal-bottom">
             <h2 class="section-title">Selected Works<span>.</span></h2>
             <div class="projects-grid">
+
                 <!-- Project 1 -->
+                <div class="project-card glass-panel">
+                    <div class="project-img-placeholder gradient-1">
+                        <img src="images/safekube.jpg">
+                    </div>
+                    <div class="project-info">
+                        <h3>SafeKube: Policy-constrained LLM Based Closed Loop Remediation in Kubernetes Clusters</h3>
+                        <p>Designed an LLM-powered autonomous Kubernetes remediation agent with a multi-layer Policy Engine and Risk Scorer,
+                        achieving 100% fault resolution across 38 fault-injection scenarios (via Chaos Mesh) backed by unit tests on the Policy
+                        Engine's decision logic and reducing MTTR by 15–150x through closed-loop, human-escalated agentic decisioning
+                        integrated with Prometheus, Loki, and Grafana.</p>
+                        <div class="project-tech">
+                            <span>Kubernetes</span>
+                            <span>OpenAI</span>
+                            <span>Loki</span>
+                            <span>Grafana</span>
+                            <span>Prometheus</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="btn btn-sm btn-outline">Live Demo</a>
+                            <a href="https://github.com/bhu1-g0wda/SafeKube-Kubernetes-Remediation" target="_blank"
+                                class="btn btn-sm icon-btn">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                                    alt="GitHub" class="invert-dark" width="18" height="18"
+                                    style="object-fit: contain;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
                 <div class="project-card glass-panel">
                     <div class="project-img-placeholder gradient-1">
                         <img src="images/database image.jpg">
@@ -481,104 +510,8 @@
                     </div>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-card glass-panel">
-                    <div class="project-img-placeholder gradient-2">
-                        <img src="images/money image.jpg">
-                    </div>
-                    <div class="project-info">
-                        <h3>EquiShare: Intelligent Financial Analytics & Management System</h3>
-                        <p>Built a full-stack expense management system using Node.js, Express, and Firebase with JWT
-                            authentication and RESTful APIs for secure transaction tracking. Implemented a peer-to-peer
-                            cost-splitting feature with real-time user discovery for seamless group expense sharing, and
-                            designed an interactive Chart.js dashboard to visualize financial data, helping users
-                            identify spending leaks faster through automated budget monitoring and real-time alerts.</p>
-                        <div class="project-tech">
-                            <span>Node.js</span>
-                            <span>Express</span>
-                            <span>React</span>
-                            <span>Firebase</span>
-                            <span>Docker</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://expense-tracker-nu-ten-17.vercel.app" target="_blank"
-                                class="btn btn-sm btn-outline">Live Demo</a>
-                            <a href="#" class="btn btn-sm icon-btn">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                                    alt="GitHub" class="invert-dark" width="18" height="18"
-                                    style="object-fit: contain;">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card glass-panel">
-                    <div class="project-img-placeholder gradient-1">
-                        <!-- Reusing gradient-1 for now, can adjust CSS if needed -->
-                        <img src="images/chat image.jpg">
-                    </div>
-                    <div class="project-info">
-                        <h3>Real-Time Interactive Messaging Engine</h3>
-                        <p>Built a high-concurrency real-time chat system using Node.js and Socket.io, enabling
-                            sub-100ms latency for 1-on-1 and group messaging. Added features like typing indicators,
-                            read receipts, emoji reactions, and user presence tracking, and integrated a React frontend
-                            with a MongoDB backend using JWT authentication to ensure secure access and highly reliable
-                            message delivery.</p>
-                        <div class="project-tech">
-                            <span>React</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                            <span>Socket.io</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="btn btn-sm btn-outline">Live Demo</a>
-                            <a href="https://github.com/bhu1-g0wda/ChatriX-Real-Time-Chat-Application.git"
-                                target="_blank" class="btn btn-sm icon-btn">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                                    alt="GitHub" class="invert-dark" width="18" height="18"
-                                    style="object-fit: contain;">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div class="project-card glass-panel">
-                    <div class="project-img-placeholder gradient-2"> <!-- Reusing gradient-2 for now -->
-                        <img src="images/data pipeline image.jpg">
-                    </div>
-                    <div class="project-info">
-                        <h3>Serverless Data Pipeline for Real-Time Analytics</h3>
-                        <p>Designed and implemented a fully serverless, event-driven data pipeline on AWS using S3,
-                            Lambda, and Glue to automate data ingestion, cleaning, and transformation. Optimized storage
-                            with Parquet and Snappy compression for efficient querying, and enabled scalable analytics
-                            through QuickSight, delivering a cost-efficient, low-maintenance solution for real-time and
-                            batch processing while strengthening expertise in serverless architecture and ETL best
-                            practices.
-                        </p>
-                        <div class="project-tech">
-                            <span>AWS</span>
-                            <span>Lambda</span>
-                            <span>Glue</span>
-                            <span>S3</span>
-                            <span>QuickSight</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://www.linkedin.com/posts/bhuvangowdaar_aws-dataengineering-serverless-ugcPost-7448677591810654208-XMDP?utm_source=share&utm_medium=member_desktop&rcm=ACoAADAsaaEBdxGx2e6og1jy_n-7O0yavpmMqgk"
-                                class="btn btn-sm btn-outline">Live Demo</a>
-                            <a href="https://www.linkedin.com/posts/bhuvangowdaar_aws-dataengineering-serverless-ugcPost-7448677591810654208-XMDP?utm_source=share&utm_medium=member_desktop&rcm=ACoAADAsaaEBdxGx2e6og1jy_n-7O0yavpmMqgk"
-                                class="btn btn-sm icon-btn">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                                    alt="GitHub" class="invert-dark" width="18" height="18"
-                                    style="object-fit: contain;">
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
-
-            <div class="view-all-container" style="margin-top: 4rem; text-align: center;">
+            <div class="view-all-container" style="display: flex; justify-content: center; margin-top: 4rem;">
                 <a href="projects.html" class="btn btn-primary btn-lg">View All Projects</a>
             </div>
         </div>
