@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(reveal);
     });
 
-    // Contact Form Direct Email Submission (FormSubmit)
+    // Contact Form Submission (Formspree)
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
     const submitBtn = document.getElementById('contact-submit-btn');
@@ -145,16 +145,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const formData = new FormData(contactForm);
-            const payload = {
-                name: (formData.get('name') || '').toString().trim(),
-                email: (formData.get('email') || '').toString().trim(),
-                phone: (formData.get('phone') || '').toString().trim(),
-                message: (formData.get('message') || '').toString().trim(),
-                _subject: `Portfolio Query from ${formData.get('name') || 'Visitor'}`,
-                _template: 'table',
-                _captcha: 'false'
-            };
+            const payload = new FormData(contactForm);
+            ['name', 'email', 'phone', 'message'].forEach(field => {
+                payload.set(field, (payload.get(field) || '').toString().trim());
+            });
+            payload.set('_subject', `Portfolio Query from ${payload.get('name') || 'Visitor'}`);
 
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending...';
@@ -165,29 +160,31 @@ document.addEventListener('DOMContentLoaded', () => {
             const timeoutId = setTimeout(() => controller.abort(), 10000);
 
             try {
-                const response = await fetch('https://formsubmit.co/ajax/bhuvangowda284@gmail.com', {
+                const response = await fetch(contactForm.action, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify(payload),
+                    body: payload,
                     signal: controller.signal
                 });
 
-                const result = await response.json().catch(() => ({}));
-                if (response.ok && (result.success === 'true' || result.success === true)) {
-                    formStatus.textContent = 'Message sent! Thanks for reaching out — I will get back to you soon.';
-                    formStatus.classList.add('success');
-                    contactForm.reset();
-                } else {
-                    throw new Error(result.message || 'Failed to send message.');
+                const result = await response.json().catch(() => null);
+                if (!response.ok) {
+                    const serviceError = result && (
+                        result.error ||
+                        (Array.isArray(result.errors) && result.errors.map(error => error.message).join(' '))
+                    );
+                    throw new Error(serviceError || 'Failed to send message. Please try again.');
                 }
+                formStatus.textContent = 'Message sent! Thanks for reaching out I will get back to you soon.';
+                formStatus.classList.add('success');
+                contactForm.reset();
             } catch (err) {
-                // Fall back to standard POST so FormSubmit activation or browser handling can complete
-                formStatus.textContent = 'Completing submission...';
-                formStatus.className = 'form-status';
-                contactForm.submit();
+                formStatus.textContent = err.name === 'AbortError'
+                    ? 'The request timed out. Please try again.'
+                    : err.message || 'Unable to send your message. Please try again.';
+                formStatus.className = 'form-status error';
             } finally {
                 clearTimeout(timeoutId);
                 submitBtn.disabled = false;
