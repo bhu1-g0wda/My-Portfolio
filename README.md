@@ -19,23 +19,6 @@ Thanks for stopping by! This portfolio is a little home for my work as a softwar
 - **Serverless Data Pipeline**: event-driven analytics on AWS
 - **ChatriX**: a real-time messaging application
 
-## Preview locally
-
-This is a static website there’s no build step or package installation needed.
-
-1. Clone or download this repository.
-2. Open `index.html` in your browser.
-
-For a local development server, you can also open the project in VS Code and use an extension such as Live Server. Some visual assets, including fonts and the animated particle background, are loaded from external services and need an internet connection.
-
-## Built with
-
-- HTML
-- CSS
-- JavaScript
-- [Outfit](https://fonts.google.com/specimen/Outfit) via Google Fonts
-- [tsParticles](https://particles.js.org/) for the animated background
-
 ## Find me online
 
 - [GitHub](https://github.com/bhu1-g0wda)
