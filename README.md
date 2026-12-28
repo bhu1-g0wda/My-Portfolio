@@ -26,4 +26,4 @@ Thanks for stopping by! This portfolio is a little home for my work as a softwar
 - [LeetCode](https://leetcode.com/u/bhuvangowda284/)
 - [HackerRank](https://www.hackerrank.com/profile/bhuvangowda284)
 
-Thanks for visiting—I hope you find something interesting here!
+Thanks for visiting I hope you find something interesting here!
